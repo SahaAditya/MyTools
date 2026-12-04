@@ -242,7 +242,7 @@ At build time `plugins/prerender.ts` writes `index.html` for every route (`/`, `
 
 ## Deploy (GitHub Pages)
 
-`.github/workflows/deploy.yml` runs on every push to `main`: `npm ci` → `npm run build` with `BASE_PATH=/MyTools/` and `SITE_URL=https://sahaaditya.github.io/MyTools` → `actions/upload-pages-artifact` → `actions/deploy-pages`. It also writes the entry-chunk size to the job summary.
+`.github/workflows/deploy.yml` runs on every push to `main`: a SHA-256-aware `git fetch` checkout (this repo uses Git’s SHA-256 object format, which `actions/checkout` can’t fetch) → `npm ci` → `npm run build` with `BASE_PATH=/MyTools/` and `SITE_URL=https://sahaaditya.github.io/MyTools` → `actions/upload-pages-artifact` → `actions/deploy-pages`. It also writes the entry-chunk size to the job summary.
 
 **One-time manual step:** in the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. The workflow’s `GITHUB_TOKEN` cannot enable Pages itself. After that, re-run the workflow (Actions → Deploy to GitHub Pages → Run workflow) or push to `main`.
 

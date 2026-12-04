@@ -18,7 +18,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which actions/checkout
+      # cannot fetch ("couldn't find remote ref <64-hex sha>"), so check out manually.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic ${AUTH}" fetch --quiet --depth=1 origin "+${GITHUB_REF}:refs/remotes/origin/build"
+          git checkout --quiet --detach refs/remotes/origin/build
+          git log -1 --format='Checked out %H (%s)'
 
       - uses: actions/setup-node@v4
         with:
