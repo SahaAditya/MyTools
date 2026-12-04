@@ -89,6 +89,11 @@ export function Layout() {
           <div>
             <strong>MyTools</strong>
             <p className="muted small">Private, offline file tools. No uploads, no accounts, no tracking. Open source under the MIT license.</p>
+            <div className="footer-why small">
+              <p><strong>🔒 Zero uploads.</strong> There is no server to upload to. Files are read and converted inside your browser tab, then saved straight to your device.</p>
+              <p><strong>✈️ Works offline.</strong> Install MyTools as an app (or just visit once) and every tool keeps working without an internet connection.</p>
+              <p><strong>🔍 Verifiable.</strong> Every tool shows the number of network requests made during your conversion, and the network log lists every request the page ever made.</p>
+            </div>
           </div>
           <nav aria-label="Categories" className="footer-links">
             {CATEGORIES.map((c) => <Link key={c.slug} to={categoryPath(c.slug)}>{c.name}</Link>)}

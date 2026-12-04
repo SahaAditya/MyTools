@@ -113,11 +113,6 @@ export function Home() {
             <ToolGrid tools={popular} />
           </section>
 
-          <section className="why grid3">
-            <div className="card"><h3>🔒 Zero uploads</h3><p>There is no server to upload to. Files are read and converted inside your browser tab, then saved straight to your device.</p></div>
-            <div className="card"><h3>✈️ Works offline</h3><p>Install MyTools as an app (or just visit once) and every tool keeps working without an internet connection.</p></div>
-            <div className="card"><h3>🔍 Verifiable</h3><p>Every tool shows the number of network requests made during your conversion, and the network log lists every request the page ever made.</p></div>
-          </section>
         </>
       )}
     </div>

@@ -95,6 +95,8 @@ kbd { font-family: var(--mono); font-size: 0.75rem; border: 1px solid var(--bord
 .footer-links { display: flex; flex-direction: column; gap: 4px; }
 .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 .footer-links a:hover { color: var(--text); }
+.footer-why p { margin: 0 0 8px; color: var(--muted); }
+.footer-why strong { color: var(--text); }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
 
 /* buttons & inputs */
@@ -137,8 +139,6 @@ input[type='range'] { width: 100%; accent-color: var(--primary); }
 .hero-search { max-width: 620px; font-size: 1.05rem; padding: 12px 16px; border-radius: 12px; }
 .universal { margin-top: 24px; }
 .suggest { margin-top: 12px; padding: 14px; }
-.why .card { padding: 16px; }
-.why p { margin: 0; color: var(--muted); }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .cat-card { display: flex; flex-direction: column; gap: 2px; padding: 14px; text-decoration: none; color: var(--text); }
 .cat-card:hover { border-color: var(--primary); }
