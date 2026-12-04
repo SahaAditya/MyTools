@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MyTools — Private File Converter That Works Offline (No Uploads)</title>
+    <meta name="description" content="Convert images, PDFs, documents and data files 100% in your browser. No uploads, no accounts, works offline." />
+    <!--seo-->
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>(function(){try{var t=localStorage.getItem('mytools:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').setAttribute('content','#0f1420');}catch(e){}})();</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript><p style="padding:1rem">MyTools converts files inside your browser, so it needs JavaScript. Nothing is uploaded.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
